@@ -75,12 +75,7 @@ details.bk[open]>summary{border-bottom:1px solid var(--ln)}
 .note{background:var(--warnbg);color:var(--tx);border-radius:10px;padding:8px 12px;font-size:.92rem}
 </style>
 
-<div class="wrap"><div id="errbox" class="note" hidden role="alert"></div></div>
 <div class="wrap" id="app"><p class="mu">جارٍ تحميل المتن…</p></div>
-<script>
-window.addEventListener("error",function(ev){var b=document.getElementById("errbox");if(!b)return;b.hidden=false;b.textContent="تعذّر تشغيل جزء من الصفحة: "+(ev.message||"خطأ غير معروف")+" (سطر "+(ev.lineno||"؟")+"). صوّر هذه الرسالة وأرسلها."});
-setTimeout(function(){if(!window.__ok){var b=document.getElementById("errbox");if(b&&b.hidden){b.hidden=false;b.textContent="لم يكتمل تشغيل الصفحة بعد. إن بقيت على «جارٍ تحميل المتن» فأعد تحميلها، وإن استمر ذلك أرسل لي المتصفح والجهاز."}}},5000);
-</script>
 
 <script>
 /* محرك مطابقة التسميع: يقارن كلمات منطوقة بالكلمات المتوقعة بتسامح */
@@ -139,8 +134,8 @@ var key=function(b,c){return b+"."+c};
 
 /* ---------- الشاشة الرئيسية ---------- */
 function home(){
-  window.__ok=true;S=null;var h='<div class="stack">';
-  h+='<div class="hero"><h1>تسميع الفقه الشافعي</h1><p class="mu">اختر بابًا وسمّع من حفظك. تُخفى الأبيات وتظهر كلمة كلمة وأنت تنطقها، وتُلوَّن الأخطاء والكلمات الفائتة.</p><p class="small mu" id="diag"></p></div>';
+  S=null;var h='<div class="stack">';
+  h+='<div class="hero"><h1>تسميع الفقه الشافعي</h1><p class="mu">اختر بابًا وسمّع من حفظك. تُخفى الأبيات وتظهر كلمة كلمة وأنت تنطقها، وتُلوَّن الأخطاء والكلمات الفائتة.</p></div>';
   var L=store.last;
   if(L&&DATA[L.b]&&DATA[L.b].c[L.c]){var ch=DATA[L.b].c[L.c];h+='<button class="card btn" style="text-align:right" data-go="last"><b>تابع آخر تسميع</b><br><span class="mu small">'+esc(ch.n)+' · الأبيات '+n(L.from)+' إلى '+n(L.to)+'</span></button>'}
   DATA.forEach(function(b,bi){
@@ -150,8 +145,7 @@ function home(){
       h+='<button class="ch" data-b="'+bi+'" data-c="'+ci+'"><span>'+esc(c.n)+' <small class="mu">('+n(c.v.length)+')</small></span>'+(st?'<span class="chip'+(st.best>=.9?" ok":"")+'">'+n(Math.round(st.best*100))+'٪</span>':'')+'</button>'});
     h+='</details>'});
   h+='<details class="card"><summary style="cursor:pointer;font-weight:600">كيف يعمل الصوت على جهازي؟</summary><p class="small mu" style="margin:8px 0 0">يُجرَّب الميكروفون المباشر أولًا إن سمح به المتصفح. وإن لم يتوفر فاستخدم ميكروفون لوحة المفاتيح: اضغط مربع النص ثم أيقونة الميكروفون في لوحة المفاتيح، وفعّل الإملاء بالعربية من إعدادات الجهاز. المطابقة نفسها تعمل في الحالتين.</p></details>';
-  h+='</div>';app.innerHTML=h;window.scrollTo(0,0);diag()}
-function diag(){var d=$("#diag");if(!d)return;var secure=window.isSecureContext;d.textContent="الميكروفون المباشر: "+(DICT?"متاح (Claude)":WEBSR?(secure?"متاح في هذا المتصفح":"غير آمن، افتح الرابط بـ https"):"غير متاح في هذا المتصفح، استخدم ميكروفون لوحة المفاتيح")}
+  h+='</div>';app.innerHTML=h;window.scrollTo(0,0)}
 
 /* ---------- الإعداد ---------- */
 function setup(b,c){
